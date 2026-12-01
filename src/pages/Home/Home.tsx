@@ -1,20 +1,11 @@
 import { useState } from "react";
 import { Button } from "antd";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowRight,
-  ArrowDown,
-  ArrowUpRight,
-  Code2,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Code2, Menu, X } from "lucide-react";
 
-type Language = "EN" | "VI";
+// type Language = "en" | "vi";
 
 const translations = {
-  EN: {
+  en: {
     nav: ["About", "Skills", "Experience", "Projects", "Contact"],
     status: "Available for opportunities",
     role: "FULL-STACK DEVELOPER",
@@ -27,7 +18,7 @@ const translations = {
     comment: "// Always learning. Always building.",
     footer: "Based in Vietnam · Open to remote opportunities",
   },
-  VI: {
+  vi: {
     nav: ["Giới thiệu", "Kỹ năng", "Kinh nghiệm", "Dự án", "Liên hệ"],
     status: "Sẵn sàng cho cơ hội mới",
     role: "LẬP TRÌNH VIÊN FULL-STACK",
@@ -67,7 +58,7 @@ export default function Home() {
 
         {/* Navigation Links */}
         <div className="hidden items-center gap-7 md:flex">
-          {translation.nav.map((item, index) => (
+          {translation.nav.map((item) => (
             <a
               key={item}
               className="text-xs font-medium text-[#69766F] transition-colors hover:text-primary"
@@ -77,6 +68,48 @@ export default function Home() {
             </a>
           ))}
         </div>
+
+        {/* Language Switcher */}
+        <div className="flex items-center gap-3">
+          <Button
+            onClick={() => setLanguage(language === "en" ? "vi" : "en")}
+            className="rounded-lg p-2 text-xs font-bold text-primary transition hover:bg-mint"
+          >
+            {language}
+          </Button>
+
+          <Button
+            type="primary"
+            href={`${navTargets[4]}`}
+            className="!hidden !h-10 !items-center !gap-2 !rounded-lg !px-4 !text-xs !font-semibold !shadow-none hover:!bg-[#155b46] sm:!flex"
+          >
+            {translation.nav[4]}
+            <ArrowRight size={15} />
+          </Button>
+
+          <Button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-lg p-2 text-[#17221F] md:hidden"
+            aria-label="toggle navigation"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </Button>
+        </div>
+        {/* MOBILE NAVIGATION */}
+        {menuOpen && (
+          <nav className="absolute left-0 right-0 top-[81px] flex flex-col gap-4 border-b border-[#E5ECE6] bg-[#F7F9F6] px-6 py-6 shadow-lg md:hidden">
+            {translation.nav.map((item, index) => (
+              <a
+                key={item}
+                href={navTargets[index]}
+                onClick={() => setMenuOpen(false)}
+                className="text-sm font-medium text-[#53645A] hover:text-primary"
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
     </div>
   );
