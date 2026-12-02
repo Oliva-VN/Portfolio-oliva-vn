@@ -7,10 +7,10 @@ import {
   ArrowUpRight,
   Code2,
   Sparkles,
-  Menu,
-  X,
+  // Menu,
+  // X,
 } from "lucide-react";
-import CustomImage from "../../components/ImageCustomer/ImageCustomer";
+import CustomImage from "@/components/ImageCustomer/ImageCustomer";
 
 // type Language = "en" | "vi";
 
