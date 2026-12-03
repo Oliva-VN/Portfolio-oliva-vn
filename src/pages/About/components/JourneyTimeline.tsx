@@ -1,0 +1,65 @@
+import { ArrowDown, BookOpen, Code2, Lightbulb, RefreshCw } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { AboutCopy } from "../content";
+
+interface JourneyTimelineProps {
+  copy: AboutCopy["journey"];
+}
+
+const stepIcons: LucideIcon[] = [Lightbulb, BookOpen, Code2, RefreshCw];
+
+export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
+  return (
+    <section
+      id="journey"
+      className="border-y border-[#E5ECE6] bg-[#F7F9F6] px-6 py-20 sm:py-24"
+    >
+      <div className="mx-auto grid max-w-360 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:px-[7%]">
+        <div className="about-reveal">
+          <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+            {copy.eyebrow}
+          </p>
+          <h2 className="max-w-sm font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl">
+            {copy.title}
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-[#69766F]">
+            {copy.description}
+          </p>
+          <ArrowDown
+            className="mt-8 text-primary"
+            size={22}
+            aria-hidden="true"
+          />
+        </div>
+
+        <ol className="relative space-y-0 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-[#CFE0D2]">
+          {copy.steps.map((step, index) => {
+            const Icon = stepIcons[index];
+
+            return (
+              <li
+                key={step.title}
+                className={`about-reveal about-stagger-${index + 1} relative flex gap-5 pb-8 last:pb-0`}
+              >
+                <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-[#D6E5D9] bg-white text-primary">
+                  <Icon size={17} aria-hidden="true" />
+                </span>
+                <div className="rounded-xl border border-[#E3EBE4] bg-white p-5">
+                  <span className="text-[10px] font-bold tracking-[1.5px] text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-1 font-heading text-base font-bold text-dark">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#69766F]">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,65 @@
+@keyframes about-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+
+.about-reveal.is-visible {
+  animation: about-fade-up 600ms ease-out both;
+}
+
+.about-stagger-1 {
+  animation-delay: 80ms;
+}
+
+.about-stagger-2 {
+  animation-delay: 160ms;
+}
+
+.about-stagger-3 {
+  animation-delay: 240ms;
+}
+
+.about-stagger-4 {
+  animation-delay: 320ms;
+}
+
+.about-reveal.is-visible.about-stagger-1 {
+  animation-delay: 80ms;
+}
+
+.about-reveal.is-visible.about-stagger-2 {
+  animation-delay: 160ms;
+}
+
+.about-reveal.is-visible.about-stagger-3 {
+  animation-delay: 240ms;
+}
+
+.about-reveal.is-visible.about-stagger-4 {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal,
+  .about-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
