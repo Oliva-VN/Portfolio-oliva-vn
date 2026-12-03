@@ -9,6 +9,7 @@ createRoot(document.getElementById("root")!).render(
     <ConfigProvider
       theme={{
         token: {
+          fontFamily: "Roboto, Arial, sans-serif",
           colorPrimary: "#1E7257",
           borderRadius: 10,
           controlHeight: 44,

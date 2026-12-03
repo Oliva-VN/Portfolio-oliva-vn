@@ -1,11 +1,17 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: "Roboto", Arial, sans-serif;
+  --font-heading: "Roboto", Arial, sans-serif;
+}
+
 :root {
   --color-white: #FFFFFF;
   --color-soft-gray: #F7F9F6;
   --color-emerald: #1E7257;
   --color-dark: #17221F;
   --color-mint: #E9F3ED;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 html {
