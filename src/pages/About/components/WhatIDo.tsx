@@ -4,6 +4,7 @@ import {
   Database,
   type LucideIcon,
 } from "lucide-react";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
 interface WhatIDoProps {
@@ -19,15 +20,24 @@ export default function WhatIDo({ copy }: WhatIDoProps) {
       className="mx-auto max-w-360 px-6 py-20 sm:py-24 lg:px-[7%]"
     >
       <div className="about-reveal mb-10 max-w-2xl">
-        <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+        <TextCustomer
+          variant="p"
+          className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
+        >
           {copy.eyebrow}
-        </p>
-        <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl">
+        </TextCustomer>
+        <TextCustomer
+          variant="h2"
+          className="font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl"
+        >
           {copy.title}
-        </h2>
-        <p className="mt-4 text-sm leading-7 text-[#69766F]">
+        </TextCustomer>
+        <TextCustomer
+          variant="p"
+          className="mt-4 text-sm leading-7 text-[#69766F]"
+        >
           {copy.description}
-        </p>
+        </TextCustomer>
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
@@ -42,12 +52,18 @@ export default function WhatIDo({ copy }: WhatIDoProps) {
               <span className="mb-5 grid size-11 place-items-center rounded-xl bg-mint text-primary">
                 <Icon size={21} aria-hidden="true" />
               </span>
-              <h3 className="font-heading text-lg font-bold text-dark">
+              <TextCustomer
+                variant="h3"
+                className="font-heading text-lg font-bold text-dark"
+              >
                 {card.title}
-              </h3>
-              <p className="mt-2 min-h-12 text-sm leading-6 text-[#69766F]">
+              </TextCustomer>
+              <TextCustomer
+                variant="p"
+                className="mt-2 min-h-12 text-sm leading-6 text-[#69766F]"
+              >
                 {card.description}
-              </p>
+              </TextCustomer>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {card.skills.map((skill) => (
                   <li

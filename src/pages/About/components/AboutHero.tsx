@@ -3,6 +3,7 @@ import {
   Mail,
 } from "lucide-react";
 import { GithubOutlined, LinkedinOutlined } from "@ant-design/icons";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
 interface AboutHeroProps {
@@ -34,18 +35,30 @@ export default function AboutHero({ copy }: AboutHeroProps) {
       className="mx-auto grid max-w-360 items-center gap-14 px-6 py-20 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20 lg:px-[7%] lg:py-28"
     >
       <div className="about-reveal">
-        <p className="mb-5 text-[10px] font-bold tracking-[2px] text-primary">
+        <TextCustomer
+          variant="p"
+          className="mb-5 text-[10px] font-bold tracking-[2px] text-primary"
+        >
           {copy.label}
-        </p>
-        <h1 className="max-w-3xl font-heading text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[1.05] tracking-[-0.045em] text-dark">
+        </TextCustomer>
+        <TextCustomer
+          variant="h1"
+          className="max-w-3xl font-heading text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[1.05] tracking-[-0.045em] text-dark"
+        >
           {copy.title}
-        </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-[#53645A]">
+        </TextCustomer>
+        <TextCustomer
+          variant="p"
+          className="mt-7 max-w-2xl text-lg leading-8 text-[#53645A]"
+        >
           {copy.intro}
-        </p>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#69766F]">
+        </TextCustomer>
+        <TextCustomer
+          variant="p"
+          className="mt-4 max-w-2xl text-sm leading-7 text-[#69766F]"
+        >
           {copy.description}
-        </p>
+        </TextCustomer>
 
         <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-[#DCEBE0] bg-[#F0F8F1] px-4 py-2 text-xs font-semibold text-[#4B765D]">
           <span

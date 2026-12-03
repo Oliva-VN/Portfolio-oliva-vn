@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
 interface AboutCTAProps {
@@ -13,15 +14,24 @@ export default function AboutCTA({ copy }: AboutCTAProps) {
     >
       <div className="about-reveal mx-auto flex max-w-360 flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:px-[7%]">
         <div className="max-w-2xl">
-          <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+          <TextCustomer
+            variant="p"
+            className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
+          >
             {copy.eyebrow}
-          </p>
-          <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl">
+          </TextCustomer>
+          <TextCustomer
+            variant="h2"
+            className="font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl"
+          >
             {copy.title}
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-[#69766F]">
+          </TextCustomer>
+          <TextCustomer
+            variant="p"
+            className="mt-4 text-sm leading-7 text-[#69766F]"
+          >
             {copy.description}
-          </p>
+          </TextCustomer>
         </div>
 
         <div className="flex flex-wrap gap-3">

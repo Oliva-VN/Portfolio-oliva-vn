@@ -1,4 +1,5 @@
 import { BookOpenCheck } from "lucide-react";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
 interface AboutStoryProps {
@@ -13,22 +14,29 @@ export default function AboutStory({ copy }: AboutStoryProps) {
     >
       <div className="about-reveal mx-auto grid max-w-360 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:px-[7%]">
         <div>
-          <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+          <TextCustomer
+            variant="p"
+            className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
+          >
             {copy.eyebrow}
-          </p>
-          <h2 className="max-w-sm font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl">
+          </TextCustomer>
+          <TextCustomer
+            variant="h2"
+            className="max-w-sm font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl"
+          >
             {copy.title}
-          </h2>
+          </TextCustomer>
         </div>
 
         <div className="space-y-5">
           {copy.paragraphs.map((paragraph) => (
-            <p
+            <TextCustomer
+              variant="p"
               key={paragraph}
               className="text-sm leading-8 text-[#53645A] sm:text-base"
             >
               {paragraph}
-            </p>
+            </TextCustomer>
           ))}
           <div className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-wide text-primary">
             <BookOpenCheck size={16} aria-hidden="true" />

@@ -3,6 +3,7 @@ import { Button } from "antd";
 import { Code2, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import CustomImage from "@/components/ImageCustomer/ImageCustomer";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 
 export type Language = "en" | "vi";
 export type PageName = "home" | "about";
@@ -104,9 +105,20 @@ const Navbar = ({
           <span className="grid size-9 place-items-center rounded-xl bg-mint text-primary">
             <Code2 size={20} aria-hidden="true" />
           </span>
-          <span>
-            Nguyen Dinh Chinh<span className="text-primary">.</span>
-          </span>
+          <TextCustomer
+            variant="span"
+            className="text-inherit"
+            fontSize="inherit"
+          >
+            Nguyen Dinh Chinh
+            <TextCustomer
+              variant="span"
+              className="text-primary"
+              fontSize="inherit"
+            >
+              .
+            </TextCustomer>
+          </TextCustomer>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">

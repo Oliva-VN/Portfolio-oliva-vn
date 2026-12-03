@@ -3,6 +3,7 @@ import { Button } from "antd";
 import { ArrowRight, ArrowDown, Code2, Sparkles } from "lucide-react";
 import MainLayout from "@/layouts/MainLayout";
 import type { Language } from "@/components/layouts/Navbar";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 
 const translations = {
   en: {
@@ -49,25 +50,36 @@ export default function Home() {
               {translation.status}
             </div>
 
-            <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+            <TextCustomer
+              variant="p"
+              className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
+            >
               {translation.role}
-            </p>
+            </TextCustomer>
 
             {/* HEADING */}
-            <h1 className="font-heading text-[clamp(42px,5vw,68px)] font-extrabold leading-[1.13] tracking-[-3px] text-dark">
+            <TextCustomer
+              variant="h1"
+              className="font-heading text-[clamp(42px,5vw,68px)] font-extrabold leading-[1.13] tracking-[-3px] text-dark"
+            >
               {translation.title[0]}
               <br />
 
-              <span className="text-primary">{translation.title[1]}</span>
+              <TextCustomer variant="span" className="text-primary">
+                {translation.title[1]}
+              </TextCustomer>
 
               <br />
 
               {translation.title[2]}
-            </h1>
+            </TextCustomer>
 
-            <p className="mt-6 max-w-122.5 text-sm leading-8 text-[#6B7870]">
+            <TextCustomer
+              variant="p"
+              className="mt-6 max-w-122.5 text-sm leading-8 text-[#6B7870]"
+            >
               {translation.description}
-            </p>
+            </TextCustomer>
 
             {/* CTA */}
             <div className="mt-8 flex flex-wrap gap-3">
@@ -106,47 +118,99 @@ export default function Home() {
                   <span className="size-1.75 rounded-full bg-[#D2DDD4]" />
                 </div>
 
-                <span className="flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   <Code2 size={13} />
-                  developer.ts
-                </span>
+                  <TextCustomer variant="span" className="text-inherit">
+                    developer.ts
+                  </TextCustomer>
+                </div>
 
-                <span>•••</span>
+                <TextCustomer variant="span" className="text-inherit">
+                  •••
+                </TextCustomer>
               </div>
 
               <div className="space-y-2.5 p-7 font-mono text-xs leading-relaxed text-[#52665A]">
-                <p className="mb-5 text-[10px] text-[#9AA79E]">
+                <TextCustomer
+                  variant="p"
+                  className="mb-5 text-[10px] text-[#9AA79E]"
+                >
                   {translation.comment}
-                </p>
+                </TextCustomer>
 
-                <p>
-                  <span className="text-[#9161B5]">const</span> developer ={" "}
+                <TextCustomer
+                  variant="p"
+                  className="text-xs leading-relaxed text-inherit"
+                >
+                  <TextCustomer variant="span" className="text-[#9161B5]">
+                    const
+                  </TextCustomer>{" "}
+                  developer ={" "}
                   {"{"}
-                </p>
+                </TextCustomer>
 
-                <p className="pl-5">
-                  name: <span className="text-primary">"Your Name"</span>,
-                </p>
+                <TextCustomer
+                  variant="p"
+                  className="pl-5 text-xs leading-relaxed text-inherit"
+                >
+                  name:{" "}
+                  <TextCustomer variant="span" className="text-primary">
+                    "Your Name"
+                  </TextCustomer>
+                  ,
+                </TextCustomer>
 
-                <p className="pl-5">
-                  role: <span className="text-primary">"Full-stack"</span>,
-                </p>
+                <TextCustomer
+                  variant="p"
+                  className="pl-5 text-xs leading-relaxed text-inherit"
+                >
+                  role:{" "}
+                  <TextCustomer variant="span" className="text-primary">
+                    "Full-stack"
+                  </TextCustomer>
+                  ,
+                </TextCustomer>
 
-                <p className="pl-5">skills: [</p>
+                <TextCustomer
+                  variant="p"
+                  className="pl-5 text-xs leading-relaxed text-inherit"
+                >
+                  skills: [
+                </TextCustomer>
 
                 {["Laravel", "NestJS", "React", "Next.js"].map((skill) => (
-                  <p key={skill} className="pl-10 text-[#3983A0]">
+                  <TextCustomer
+                    variant="p"
+                    key={skill}
+                    className="pl-10 text-xs leading-relaxed text-[#3983A0]"
+                  >
                     "{skill}",
-                  </p>
+                  </TextCustomer>
                 ))}
 
-                <p className="pl-5">],</p>
+                <TextCustomer
+                  variant="p"
+                  className="pl-5 text-xs leading-relaxed text-inherit"
+                >
+                  ],
+                </TextCustomer>
 
-                <p className="pl-5">
-                  available: <span className="text-[#C58A3B]">true</span>
-                </p>
+                <TextCustomer
+                  variant="p"
+                  className="pl-5 text-xs leading-relaxed text-inherit"
+                >
+                  available:{" "}
+                  <TextCustomer variant="span" className="text-[#C58A3B]">
+                    true
+                  </TextCustomer>
+                </TextCustomer>
 
-                <p>{"};"}</p>
+                <TextCustomer
+                  variant="p"
+                  className="text-xs leading-relaxed text-inherit"
+                >
+                  {"};"}
+                </TextCustomer>
               </div>
             </div>
             {/* FLOATING CARD */}
@@ -180,19 +244,28 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="mb-1 text-[9px] font-bold tracking-[1.5px] text-primary">
+            <TextCustomer
+              variant="p"
+              className="mb-1 text-[9px] font-bold tracking-[1.5px] text-primary"
+            >
               CURRENTLY FOCUSED ON
-            </p>
+            </TextCustomer>
 
-            <p className="text-xs leading-6 text-[#66756B]">
+            <TextCustomer
+              variant="p"
+              className="text-xs leading-6 text-[#66756B]"
+            >
               Creating maintainable solutions with a balance of engineering
               quality and user experience.
-            </p>
+            </TextCustomer>
           </div>
 
-          <span className="ml-auto hidden whitespace-nowrap text-[10px] tracking-wider text-[#A4AFA6] sm:block">
+          <TextCustomer
+            variant="span"
+            className="ml-auto hidden whitespace-nowrap text-[10px] tracking-wider text-[#A4AFA6] sm:block"
+          >
             01 — 05
-          </span>
+          </TextCustomer>
         </div>
       </main>
     </MainLayout>

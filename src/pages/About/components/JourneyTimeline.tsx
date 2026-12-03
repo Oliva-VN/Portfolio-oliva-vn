@@ -1,5 +1,6 @@
 import { ArrowDown, BookOpen, Code2, Lightbulb, RefreshCw } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
 interface JourneyTimelineProps {
@@ -16,15 +17,24 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
     >
       <div className="mx-auto grid max-w-360 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:px-[7%]">
         <div className="about-reveal">
-          <p className="mb-4 text-[10px] font-bold tracking-[2px] text-primary">
+          <TextCustomer
+            variant="p"
+            className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
+          >
             {copy.eyebrow}
-          </p>
-          <h2 className="max-w-sm font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl">
+          </TextCustomer>
+          <TextCustomer
+            variant="h2"
+            className="max-w-sm font-heading text-3xl font-bold leading-tight tracking-tight text-dark sm:text-4xl"
+          >
             {copy.title}
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[#69766F]">
+          </TextCustomer>
+          <TextCustomer
+            variant="p"
+            className="mt-4 max-w-md text-sm leading-7 text-[#69766F]"
+          >
             {copy.description}
-          </p>
+          </TextCustomer>
           <ArrowDown
             className="mt-8 text-primary"
             size={22}
@@ -45,15 +55,24 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
                   <Icon size={17} aria-hidden="true" />
                 </span>
                 <div className="rounded-xl border border-[#E3EBE4] bg-white p-5">
-                  <span className="text-[10px] font-bold tracking-[1.5px] text-primary">
+                  <TextCustomer
+                    variant="span"
+                    className="text-[10px] font-bold tracking-[1.5px] text-primary"
+                  >
                     {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-1 font-heading text-base font-bold text-dark">
+                  </TextCustomer>
+                  <TextCustomer
+                    variant="h3"
+                    className="mt-1 font-heading text-base font-bold text-dark"
+                  >
                     {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#69766F]">
+                  </TextCustomer>
+                  <TextCustomer
+                    variant="p"
+                    className="mt-2 text-sm leading-6 text-[#69766F]"
+                  >
                     {step.description}
-                  </p>
+                  </TextCustomer>
                 </div>
               </li>
             );
