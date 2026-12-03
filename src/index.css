@@ -7,3 +7,7 @@
   --color-dark: #17221F;
   --color-mint: #E9F3ED;
 }
+
+html {
+  scroll-behavior: smooth;
+}
