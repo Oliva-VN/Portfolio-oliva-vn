@@ -6,7 +6,7 @@ import CustomImage from "@/components/ImageCustomer/ImageCustomer";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 
 export type Language = "en" | "vi";
-export type PageName = "home" | "about";
+export type PageName = "home" | "about" | "skills";
 
 interface NavigationLink {
   label: string;
@@ -23,14 +23,14 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
   home: {
     en: [
       { label: "About", href: "/about" },
-      { label: "Skills", href: "#skills" },
+      { label: "Skills", href: "/skills" },
       { label: "Experience", href: "#experience" },
       { label: "Projects", href: "#projects" },
       { label: "Contact", href: "#contact" },
     ],
     vi: [
       { label: "Giới thiệu", href: "/about" },
-      { label: "Kỹ năng", href: "#skills" },
+      { label: "Kỹ năng", href: "/skills" },
       { label: "Kinh nghiệm", href: "#experience" },
       { label: "Dự án", href: "#projects" },
       { label: "Liên hệ", href: "#contact" },
@@ -50,6 +50,22 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Tôi làm gì", href: "#what-i-do" },
       { label: "Hành trình", href: "#journey" },
       { label: "Liên hệ", href: "#contact" },
+    ],
+  },
+  skills: {
+    en: [
+      { label: "Home", href: "/" },
+      { label: "Technical Skills", href: "#technical-skills" },
+      { label: "Soft Skills", href: "#soft-skills" },
+      { label: "Journey", href: "#journey" },
+      { label: "Contact", href: "/#contact" },
+    ],
+    vi: [
+      { label: "Trang chủ", href: "/" },
+      { label: "Kỹ năng chuyên môn", href: "#technical-skills" },
+      { label: "Kỹ năng mềm", href: "#soft-skills" },
+      { label: "Hành trình", href: "#journey" },
+      { label: "Liên hệ", href: "/#contact" },
     ],
   },
 };
@@ -97,7 +113,7 @@ const Navbar = ({
 
   return (
     <header className="relative z-20 border-b border-[#E5ECE6] bg-[#F7F9F6]">
-      <div className="mx-auto flex h-20.5 max-w-360 items-center justify-between px-6 lg:px-[7%]">
+      <div className="navbar-container mx-auto flex h-20.5 max-w-360 items-center justify-between px-6">
         <Link
           className="flex items-center gap-2.5 font-heading text-xl font-extrabold tracking-tight text-[#17221F]"
           to="/"

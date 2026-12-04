@@ -4,6 +4,7 @@ import { ArrowRight, ArrowDown, Code2, Sparkles } from "lucide-react";
 import MainLayout from "@/layouts/MainLayout";
 import type { Language } from "@/components/layouts/Navbar";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
+import "./Home.css";
 
 const translations = {
   en: {
@@ -41,21 +42,22 @@ export default function Home() {
 
   return (
     <MainLayout language={language} onLanguageChange={setLanguage} page="home">
-      <main className="min-h-screen overflow-hidden bg-[#F7F9F6] text-[#17221F]">
-        <div className="relative mx-auto grid min-h-170 max-w-360 items-center gap-12 px-6 py-16 md:grid-cols-2 lg:px-[7%]">
+      <main className="home-page min-h-screen overflow-hidden bg-[#F7F9F6] text-[#17221F]">
+        <div className="home-hero relative mx-auto grid max-w-360 items-center px-6 md:grid-cols-2">
           <div className="relative z-10">
-            {/* AVAILABILITY */}
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#DCEBE0] bg-[#F0F8F1] px-4 py-2 text-[11px] font-semibold text-[#4B765D]">
-              <span className="size-2 rounded-full bg-[#35A36F] shadow-[0_0_0_4px_#E1F2E6]" />
-              {translation.status}
-            </div>
+            <div className="home-kicker mb-7 flex items-center gap-4">
+              <div className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-[#DCEBE0] bg-[#F0F8F1] px-4 py-2 text-[11px] font-semibold text-[#4B765D]">
+                <span className="size-2 rounded-full bg-[#35A36F] shadow-[0_0_0_4px_#E1F2E6]" />
+                {translation.status}
+              </div>
 
-            <TextCustomer
-              variant="p"
-              className="mb-4 text-[10px] font-bold tracking-[2px] text-primary"
-            >
-              {translation.role}
-            </TextCustomer>
+              <TextCustomer
+                variant="p"
+                className="whitespace-nowrap text-[10px] font-bold tracking-[2px] text-primary"
+              >
+                {translation.role}
+              </TextCustomer>
+            </div>
 
             {/* HEADING */}
             <TextCustomer
@@ -237,7 +239,7 @@ export default function Home() {
         {/* QUICK INTRO */}
         <div
           id="about"
-          className="mx-auto flex max-w-360 items-center gap-5 border-t border-[#E5ECE6] px-6 py-7 lg:px-[7%]"
+          className="home-quick-intro mx-auto flex max-w-360 items-center gap-5 border-t border-[#E5ECE6] px-6 py-7"
         >
           <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-primary">
             <Code2 size={21} />
