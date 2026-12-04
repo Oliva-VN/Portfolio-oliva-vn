@@ -6,7 +6,7 @@ import CustomImage from "@/components/ImageCustomer/ImageCustomer";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 
 export type Language = "en" | "vi";
-export type PageName = "home" | "about" | "skills";
+export type PageName = "home" | "about" | "skills" | "exercises";
 
 interface NavigationLink {
   label: string;
@@ -24,6 +24,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
     en: [
       { label: "About", href: "/about" },
       { label: "Skills", href: "/skills" },
+      { label: "Exercises", href: "/exercises" },
       { label: "Experience", href: "#experience" },
       { label: "Projects", href: "#projects" },
       { label: "Contact", href: "#contact" },
@@ -31,6 +32,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
     vi: [
       { label: "Giới thiệu", href: "/about" },
       { label: "Kỹ năng", href: "/skills" },
+      { label: "Bài tập", href: "/exercises" },
       { label: "Kinh nghiệm", href: "#experience" },
       { label: "Dự án", href: "#projects" },
       { label: "Liên hệ", href: "#contact" },
@@ -56,6 +58,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
     en: [
       { label: "Home", href: "/" },
       { label: "Technical Skills", href: "#technical-skills" },
+      { label: "Exercises", href: "/exercises" },
       { label: "Soft Skills", href: "#soft-skills" },
       { label: "Journey", href: "#journey" },
       { label: "Contact", href: "/#contact" },
@@ -63,8 +66,25 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
     vi: [
       { label: "Trang chủ", href: "/" },
       { label: "Kỹ năng chuyên môn", href: "#technical-skills" },
+      { label: "Bài tập", href: "/exercises" },
       { label: "Kỹ năng mềm", href: "#soft-skills" },
       { label: "Hành trình", href: "#journey" },
+      { label: "Liên hệ", href: "/#contact" },
+    ],
+  },
+  exercises: {
+    en: [
+      { label: "Home", href: "/" },
+      { label: "Skills", href: "/skills" },
+      { label: "Categories", href: "#exercise-categories" },
+      { label: "Featured", href: "#featured-exercises" },
+      { label: "Contact", href: "/#contact" },
+    ],
+    vi: [
+      { label: "Trang chủ", href: "/" },
+      { label: "Kỹ năng", href: "/skills" },
+      { label: "Danh mục", href: "#exercise-categories" },
+      { label: "Nổi bật", href: "#featured-exercises" },
       { label: "Liên hệ", href: "/#contact" },
     ],
   },
@@ -113,7 +133,7 @@ const Navbar = ({
 
   return (
     <header className="relative z-20 border-b border-[#E5ECE6] bg-[#F7F9F6]">
-      <div className="navbar-container mx-auto flex h-20.5 max-w-360 items-center justify-between px-6">
+      <div className="mx-auto flex h-20.5 w-full max-w-360 items-center justify-between px-6 lg:px-[3.5%] 2xl:px-12">
         <Link
           className="flex items-center gap-2.5 font-heading text-xl font-extrabold tracking-tight text-[#17221F]"
           to="/"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "antd";
 import {
   ArrowDownRight,
@@ -16,14 +16,16 @@ import type { Language } from "@/components/layouts/Navbar";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import SkillCategory from "@/components/skills/SkillCategory";
 import { learningJourney, skillCategories, softSkills } from "@/data/skills";
-import "./Skills.css";
+import useScrollReveal, {
+  scrollRevealClassName,
+} from "@/hooks/useScrollReveal";
 
 const softSkillIcons = [Lightbulb, Braces, GitBranch, Code2, Rocket];
 
 function DeveloperIllustration() {
   return (
     <div
-      className="skills-illustration relative mx-auto flex min-h-80 w-full max-w-[540px] items-center justify-center sm:min-h-[390px]"
+      className="relative mx-auto flex min-h-[310px] w-full max-w-[540px] items-center justify-center sm:min-h-[390px]"
       role="img"
       aria-label="Illustration of a developer working with code"
     >
@@ -82,35 +84,7 @@ function DeveloperIllustration() {
 
 export default function Skills() {
   const [language, setLanguage] = useState<Language>("en");
-
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>(".skills-reveal");
-    const revealAll = () =>
-      sections.forEach((section) => section.classList.add("is-visible"));
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      revealAll();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal();
 
   return (
     <MainLayout
@@ -118,10 +92,10 @@ export default function Skills() {
       onLanguageChange={setLanguage}
       page="skills"
     >
-      <main className="skills-page overflow-hidden bg-white text-dark">
-        <section className="skills-hero bg-[#F7F9F6] px-6">
+      <main className="overflow-hidden bg-white text-dark">
+        <section className="bg-[#F7F9F6] px-6">
           <div className="mx-auto grid max-w-360 items-center gap-8 py-12 sm:py-16 lg:min-h-[550px] lg:grid-cols-[1fr_0.95fr] lg:gap-10 lg:px-[3.5%] lg:py-10">
-            <div className="skills-reveal relative z-10">
+            <div data-scroll-reveal className={`${scrollRevealClassName} relative z-10`}>
               <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D8E9DD] bg-[#E9F3ED] px-4 py-2 text-[10px] font-bold tracking-[1.4px] text-primary">
                 <span className="size-1.5 rounded-full bg-primary" />
                 MY SKILLS
@@ -152,7 +126,7 @@ export default function Skills() {
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </div>
-            <div className="skills-reveal">
+            <div data-scroll-reveal className={scrollRevealClassName}>
               <DeveloperIllustration />
             </div>
           </div>
@@ -164,7 +138,7 @@ export default function Skills() {
           aria-labelledby="technical-skills-heading"
         >
           <div className="mx-auto max-w-360">
-            <div className="skills-section-heading skills-reveal mb-9 flex items-center justify-center gap-4 sm:mb-11">
+            <div data-scroll-reveal className={`${scrollRevealClassName} mb-9 flex items-center justify-center gap-4 sm:mb-11`}>
               <span className="hidden h-px w-14 bg-[#BBD6C4] sm:block" />
               <div className="text-center">
                 <TextCustomer
@@ -184,11 +158,10 @@ export default function Skills() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {skillCategories.map((category, index) => (
+              {skillCategories.map((category) => (
                 <SkillCategory
                   key={category.title}
                   category={category}
-                  index={index}
                 />
               ))}
             </div>
@@ -201,7 +174,7 @@ export default function Skills() {
           aria-labelledby="soft-skills-heading"
         >
           <div className="mx-auto max-w-360 lg:px-[3.5%]">
-            <div className="skills-reveal mb-9 text-center">
+            <div data-scroll-reveal className={`${scrollRevealClassName} mb-9 text-center`}>
               <TextCustomer
                 variant="p"
                 className="mb-2 text-[10px] font-bold tracking-[1.8px] text-primary"
@@ -222,7 +195,8 @@ export default function Skills() {
                 return (
                   <li
                     key={skill}
-                    className={`skills-reveal skills-stagger-${(index % 4) + 1} flex min-h-28 items-center gap-3 rounded-xl border border-[#E5ECE6] bg-white p-4 shadow-[0_6px_20px_rgba(23,34,31,0.03)] transition duration-300 hover:-translate-y-1 hover:border-[#C9DFD0] hover:shadow-md`}
+                    data-scroll-reveal
+                    className={`${scrollRevealClassName} flex min-h-28 items-center gap-3 rounded-xl border border-[#E5ECE6] bg-white p-4 shadow-[0_6px_20px_rgba(23,34,31,0.03)] transition duration-300 hover:-translate-y-1 hover:border-[#C9DFD0] hover:shadow-md`}
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#E9F3ED] text-primary">
                       <Icon size={19} aria-hidden="true" />
@@ -243,7 +217,7 @@ export default function Skills() {
           aria-labelledby="journey-heading"
         >
           <div className="mx-auto max-w-360">
-            <div className="skills-reveal mb-12 text-center">
+            <div data-scroll-reveal className={`${scrollRevealClassName} mb-12 text-center`}>
               <TextCustomer
                 variant="p"
                 className="mb-2 text-[10px] font-bold tracking-[1.8px] text-primary"
@@ -265,11 +239,12 @@ export default function Skills() {
               </TextCustomer>
             </div>
 
-            <ol className="skills-timeline grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {learningJourney.map((step, index) => (
                 <li
                   key={step.title}
-                  className={`skills-reveal skills-stagger-${index + 1} relative`}
+                  data-scroll-reveal
+                  className={`${scrollRevealClassName} relative`}
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#D4E5D9] bg-[#E9F3ED] text-primary">
@@ -305,7 +280,7 @@ export default function Skills() {
           </div>
         </section>
 
-        <section className="skills-reveal mx-6 mb-12 rounded-2xl bg-[#E9F3ED] px-6 py-8 sm:mx-[5%] sm:px-10 lg:mx-auto lg:max-w-[1296px]">
+        <section data-scroll-reveal className={`${scrollRevealClassName} mx-6 mb-12 rounded-2xl bg-[#E9F3ED] px-6 py-8 sm:mx-[5%] sm:px-10 lg:mx-auto lg:max-w-[1296px]`}>
           <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
             <div className="flex items-center gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-primary">

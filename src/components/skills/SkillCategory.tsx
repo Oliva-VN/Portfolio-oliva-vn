@@ -1,20 +1,18 @@
 import type { SkillCategoryData } from "@/data/skills";
+import { scrollRevealClassName } from "@/hooks/useScrollReveal";
 import SkillCard from "./SkillCard";
 
 interface SkillCategoryProps {
   category: SkillCategoryData;
-  index: number;
 }
 
-export default function SkillCategory({
-  category,
-  index,
-}: SkillCategoryProps) {
+export default function SkillCategory({ category }: SkillCategoryProps) {
   const Icon = category.icon;
 
   return (
     <article
-      className={`skills-reveal skills-stagger-${(index % 4) + 1} group rounded-2xl border border-[#E6EEE7] bg-[#E9F3ED] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#C8DED0] hover:shadow-[0_16px_36px_rgba(30,84,55,0.09)] sm:p-6`}
+      data-scroll-reveal
+      className={`${scrollRevealClassName} group rounded-2xl border border-[#E6EEE7] bg-[#E9F3ED] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#C8DED0] hover:shadow-[0_16px_36px_rgba(30,84,55,0.09)] sm:p-6`}
     >
       <div className="mb-5 flex items-center gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-primary shadow-sm transition-transform duration-300 group-hover:scale-105">
