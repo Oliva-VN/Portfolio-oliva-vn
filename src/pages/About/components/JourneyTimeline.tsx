@@ -11,7 +11,7 @@ const stepIcons: LucideIcon[] = [Lightbulb, BookOpen, Code2, RefreshCw];
 
 export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
   return (
-    <section
+    <div
       id="journey"
       className="border-y border-[#E5ECE6] bg-[#F7F9F6] px-6 py-20 sm:py-24"
     >
@@ -79,6 +79,6 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
           })}
         </ol>
       </div>
-    </section>
+    </div>
   );
 }

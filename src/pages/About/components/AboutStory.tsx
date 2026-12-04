@@ -8,7 +8,7 @@ interface AboutStoryProps {
 
 export default function AboutStory({ copy }: AboutStoryProps) {
   return (
-    <section
+    <div
       id="story"
       className="border-y border-[#E5ECE6] bg-[#F7F9F6] px-6 py-20 sm:py-24"
     >
@@ -44,6 +44,6 @@ export default function AboutStory({ copy }: AboutStoryProps) {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ const cardIcons: LucideIcon[] = [Database, Code2, BrainCircuit];
 
 export default function WhatIDo({ copy }: WhatIDoProps) {
   return (
-    <section
+    <div
       id="what-i-do"
       className="mx-auto max-w-360 px-6 py-20 sm:py-24 lg:px-[7%]"
     >
@@ -78,6 +78,6 @@ export default function WhatIDo({ copy }: WhatIDoProps) {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

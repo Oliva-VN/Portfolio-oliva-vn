@@ -10,7 +10,7 @@ export default function PersonalPhilosophy({
   copy,
 }: PersonalPhilosophyProps) {
   return (
-    <section className="px-6 py-20 sm:py-24">
+    <div className="px-6 py-20 sm:py-24">
       <div className="about-reveal mx-auto max-w-5xl rounded-3xl bg-[#17221F] px-7 py-12 text-center sm:px-12 sm:py-16">
         <TextCustomer
           variant="p"
@@ -36,6 +36,6 @@ export default function PersonalPhilosophy({
           {copy.description}
         </TextCustomer>
       </div>
-    </section>
+    </div>
   );
 }

@@ -30,7 +30,7 @@ const socialLinks = [
 
 export default function AboutHero({ copy }: AboutHeroProps) {
   return (
-    <section
+    <div
       id="about"
       className="mx-auto grid max-w-360 items-center gap-14 px-6 py-20 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20 lg:px-[7%] lg:py-28"
     >
@@ -101,6 +101,6 @@ export default function AboutHero({ copy }: AboutHeroProps) {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

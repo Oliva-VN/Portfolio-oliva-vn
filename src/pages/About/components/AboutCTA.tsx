@@ -8,7 +8,7 @@ interface AboutCTAProps {
 
 export default function AboutCTA({ copy }: AboutCTAProps) {
   return (
-    <section
+    <div
       id="contact"
       className="border-t border-[#E5ECE6] bg-[#F7F9F6] px-6 py-16 sm:py-20"
     >
@@ -59,6 +59,6 @@ export default function AboutCTA({ copy }: AboutCTAProps) {
           </a>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
