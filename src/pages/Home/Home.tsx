@@ -65,13 +65,8 @@ export default function Home() {
             >
               {translation.title[0]}
               <br />
-
-              <TextCustomer variant="span" className="text-primary">
-                {translation.title[1]}
-              </TextCustomer>
-
+              {translation.title[1]}
               <br />
-
               {translation.title[2]}
             </TextCustomer>
 
@@ -144,32 +139,23 @@ export default function Home() {
                   className="text-xs leading-relaxed text-inherit"
                 >
                   <TextCustomer variant="span" className="text-[#9161B5]">
-                    const
+                    const{" "}
+                    <span className="text-[#17221F]!"> developer = {"{"}</span>
                   </TextCustomer>{" "}
-                  developer ={" "}
-                  {"{"}
                 </TextCustomer>
 
                 <TextCustomer
                   variant="p"
                   className="pl-5 text-xs leading-relaxed text-inherit"
                 >
-                  name:{" "}
-                  <TextCustomer variant="span" className="text-primary">
-                    "Your Name"
-                  </TextCustomer>
-                  ,
+                  name: "Your Name" ,
                 </TextCustomer>
 
                 <TextCustomer
                   variant="p"
                   className="pl-5 text-xs leading-relaxed text-inherit"
                 >
-                  role:{" "}
-                  <TextCustomer variant="span" className="text-primary">
-                    "Full-stack"
-                  </TextCustomer>
-                  ,
+                  role: "Full-stack" ,
                 </TextCustomer>
 
                 <TextCustomer
@@ -200,16 +186,10 @@ export default function Home() {
                   variant="p"
                   className="pl-5 text-xs leading-relaxed text-inherit"
                 >
-                  available:{" "}
-                  <TextCustomer variant="span" className="text-[#C58A3B]">
-                    true
-                  </TextCustomer>
+                  available: <span className="text-[#C58A3B]">true</span>
                 </TextCustomer>
 
-                <TextCustomer
-                  variant="p"
-                  className="text-xs leading-relaxed text-inherit"
-                >
+                <TextCustomer className="text-xs leading-relaxed text-inherit">
                   {"};"}
                 </TextCustomer>
               </div>
