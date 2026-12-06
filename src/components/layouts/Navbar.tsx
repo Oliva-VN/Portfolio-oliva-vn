@@ -147,13 +147,6 @@ const Navbar = ({
             fontSize="inherit"
           >
             Nguyen Dinh Chinh
-            <TextCustomer
-              variant="span"
-              className="text-primary"
-              fontSize="inherit"
-            >
-              .
-            </TextCustomer>
           </TextCustomer>
         </Link>
 

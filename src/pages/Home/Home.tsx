@@ -148,7 +148,7 @@ export default function Home() {
                   variant="p"
                   className="pl-5 text-xs leading-relaxed text-inherit"
                 >
-                  name: "Your Name" ,
+                  name: "Nguyen Dinh Chinh" ,
                 </TextCustomer>
 
                 <TextCustomer
