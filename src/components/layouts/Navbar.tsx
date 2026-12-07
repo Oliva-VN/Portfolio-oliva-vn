@@ -6,7 +6,12 @@ import CustomImage from "@/components/ImageCustomer/ImageCustomer";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 
 export type Language = "en" | "vi";
-export type PageName = "home" | "about" | "skills" | "exercises";
+export type PageName =
+  | "home"
+  | "about"
+  | "skills"
+  | "exercises"
+  | "contact";
 
 interface NavigationLink {
   label: string;
@@ -27,7 +32,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Exercises", href: "/exercises" },
       { label: "Experience", href: "#experience" },
       { label: "Projects", href: "#projects" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     vi: [
       { label: "Giới thiệu", href: "/about" },
@@ -35,7 +40,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Bài tập", href: "/exercises" },
       { label: "Kinh nghiệm", href: "#experience" },
       { label: "Dự án", href: "#projects" },
-      { label: "Liên hệ", href: "#contact" },
+      { label: "Liên hệ", href: "/contact" },
     ],
   },
   about: {
@@ -44,14 +49,14 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "My Story", href: "#story" },
       { label: "What I Do", href: "#what-i-do" },
       { label: "Journey", href: "#journey" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     vi: [
       { label: "Trang chủ", href: "/" },
       { label: "Câu chuyện", href: "#story" },
       { label: "Tôi làm gì", href: "#what-i-do" },
       { label: "Hành trình", href: "#journey" },
-      { label: "Liên hệ", href: "#contact" },
+      { label: "Liên hệ", href: "/contact" },
     ],
   },
   skills: {
@@ -61,7 +66,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Exercises", href: "/exercises" },
       { label: "Soft Skills", href: "#soft-skills" },
       { label: "Journey", href: "#journey" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     vi: [
       { label: "Trang chủ", href: "/" },
@@ -69,7 +74,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Bài tập", href: "/exercises" },
       { label: "Kỹ năng mềm", href: "#soft-skills" },
       { label: "Hành trình", href: "#journey" },
-      { label: "Liên hệ", href: "/#contact" },
+      { label: "Liên hệ", href: "/contact" },
     ],
   },
   exercises: {
@@ -78,14 +83,28 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Skills", href: "/skills" },
       { label: "Categories", href: "#exercise-categories" },
       { label: "Featured", href: "#featured-exercises" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     vi: [
       { label: "Trang chủ", href: "/" },
       { label: "Kỹ năng", href: "/skills" },
       { label: "Danh mục", href: "#exercise-categories" },
       { label: "Nổi bật", href: "#featured-exercises" },
-      { label: "Liên hệ", href: "/#contact" },
+      { label: "Liên hệ", href: "/contact" },
+    ],
+  },
+  contact: {
+    en: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
+      { label: "Skills", href: "/skills" },
+      { label: "Exercises", href: "/exercises" },
+    ],
+    vi: [
+      { label: "Trang chủ", href: "/" },
+      { label: "Giới thiệu", href: "/about" },
+      { label: "Kỹ năng", href: "/skills" },
+      { label: "Bài tập", href: "/exercises" },
     ],
   },
 };
