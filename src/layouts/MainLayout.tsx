@@ -31,9 +31,15 @@ export default function MainLayout({
         onLanguageChange={onLanguageChange}
         page={page}
       />
-      {pathname !== "/" && (
+      {pathname !== "/" && !pathname.startsWith("/projects/") && (
         <Button
-          onClick={() => navigate(window.history.state?.idx > 0 ? -1 : "/")}
+          onClick={() => {
+            if (window.history.state?.idx > 0) {
+              navigate(-1);
+              return;
+            }
+            navigate("/");
+          }}
           aria-label={
             language === "en"
               ? "Go back to the previous page"

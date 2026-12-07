@@ -11,7 +11,9 @@ export type PageName =
   | "about"
   | "skills"
   | "exercises"
-  | "contact";
+  | "contact"
+  | "projects"
+  | "projectDetails";
 
 interface NavigationLink {
   label: string;
@@ -31,7 +33,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Skills", href: "/skills" },
       { label: "Exercises", href: "/exercises" },
       { label: "Experience", href: "#experience" },
-      { label: "Projects", href: "#projects" },
+      { label: "Projects", href: "/projects" },
       { label: "Contact", href: "/contact" },
     ],
     vi: [
@@ -39,7 +41,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Kỹ năng", href: "/skills" },
       { label: "Bài tập", href: "/exercises" },
       { label: "Kinh nghiệm", href: "#experience" },
-      { label: "Dự án", href: "#projects" },
+      { label: "Dự án", href: "/projects" },
       { label: "Liên hệ", href: "/contact" },
     ],
   },
@@ -49,6 +51,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "My Story", href: "#story" },
       { label: "What I Do", href: "#what-i-do" },
       { label: "Journey", href: "#journey" },
+      { label: "Projects", href: "/projects" },
       { label: "Contact", href: "/contact" },
     ],
     vi: [
@@ -56,6 +59,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Câu chuyện", href: "#story" },
       { label: "Tôi làm gì", href: "#what-i-do" },
       { label: "Hành trình", href: "#journey" },
+      { label: "Dự án", href: "/projects" },
       { label: "Liên hệ", href: "/contact" },
     ],
   },
@@ -66,6 +70,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Exercises", href: "/exercises" },
       { label: "Soft Skills", href: "#soft-skills" },
       { label: "Journey", href: "#journey" },
+      { label: "Projects", href: "/projects" },
       { label: "Contact", href: "/contact" },
     ],
     vi: [
@@ -74,6 +79,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Bài tập", href: "/exercises" },
       { label: "Kỹ năng mềm", href: "#soft-skills" },
       { label: "Hành trình", href: "#journey" },
+      { label: "Dự án", href: "/projects" },
       { label: "Liên hệ", href: "/contact" },
     ],
   },
@@ -83,6 +89,7 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Skills", href: "/skills" },
       { label: "Categories", href: "#exercise-categories" },
       { label: "Featured", href: "#featured-exercises" },
+      { label: "Projects", href: "/projects" },
       { label: "Contact", href: "/contact" },
     ],
     vi: [
@@ -90,21 +97,56 @@ const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
       { label: "Kỹ năng", href: "/skills" },
       { label: "Danh mục", href: "#exercise-categories" },
       { label: "Nổi bật", href: "#featured-exercises" },
+      { label: "Dự án", href: "/projects" },
       { label: "Liên hệ", href: "/contact" },
     ],
   },
   contact: {
     en: [
       { label: "Home", href: "/" },
+      { label: "Projects", href: "/projects" },
       { label: "About", href: "/about" },
       { label: "Skills", href: "/skills" },
       { label: "Exercises", href: "/exercises" },
     ],
     vi: [
       { label: "Trang chủ", href: "/" },
+      { label: "Dự án", href: "/projects" },
       { label: "Giới thiệu", href: "/about" },
       { label: "Kỹ năng", href: "/skills" },
       { label: "Bài tập", href: "/exercises" },
+    ],
+  },
+  projects: {
+    en: [
+      { label: "Home", href: "/" },
+      { label: "Featured", href: "#featured-projects" },
+      { label: "All Projects", href: "#all-projects" },
+      { label: "Technologies", href: "#technologies" },
+      { label: "Contact", href: "/contact" },
+    ],
+    vi: [
+      { label: "Trang chủ", href: "/" },
+      { label: "Nổi bật", href: "#featured-projects" },
+      { label: "Tất cả dự án", href: "#all-projects" },
+      { label: "Công nghệ", href: "#technologies" },
+      { label: "Liên hệ", href: "/contact" },
+    ],
+  },
+  projectDetails: {
+    en: [
+      { label: "Home", href: "/" },
+      { label: "Featured", href: "/projects#featured-projects" },
+      { label: "All Projects", href: "/projects#all-projects" },
+      { label: "Technologies", href: "/projects#technologies" },
+      { label: "Contact", href: "/contact" },
+    ],
+    vi: [
+      { label: "Trang chủ", href: "/" },
+      { label: "Nổi bật", href: "/projects#featured-projects" },
+      { label: "Tất cả dự án", href: "/projects#all-projects" },
+      { label: "Công nghệ", href: "/projects#technologies" },
+      { label: "Liên hệ", href: "/contact" },
     ],
   },
 };
@@ -125,7 +167,7 @@ const Navbar = ({
       : "text-xs font-medium text-[#69766F] transition-colors hover:text-primary";
     const closeMenu = () => setMenuOpen(false);
 
-    if (link.href.startsWith("/")) {
+    if (link.href.startsWith("/") && !link.href.includes("#")) {
       return (
         <Link
           key={link.label}
