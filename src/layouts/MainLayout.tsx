@@ -1,7 +1,5 @@
-import type { ReactNode } from "react";
-import { Button } from "antd";
-import { ArrowLeft } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar, {
   type Language,
   type PageName,
@@ -20,9 +18,16 @@ export default function MainLayout({
   onLanguageChange,
   page,
 }: MainLayoutProps) {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const backLabel = language === "en" ? "Back" : "Quay lại";
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+
+    const targetId = decodeURIComponent(hash.slice(1));
+    window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+  }, [hash, pathname]);
 
   return (
     <>
@@ -31,26 +36,6 @@ export default function MainLayout({
         onLanguageChange={onLanguageChange}
         page={page}
       />
-      {pathname !== "/" && !pathname.startsWith("/projects/") && (
-        <Button
-          onClick={() => {
-            if (window.history.state?.idx > 0) {
-              navigate(-1);
-              return;
-            }
-            navigate("/");
-          }}
-          aria-label={
-            language === "en"
-              ? "Go back to the previous page"
-              : "Quay lại trang trước"
-          }
-          className="!fixed !top-25 !left-22 !z-30 !inline-flex !h-11 !items-center !gap-2 !rounded-full !border-[#DCE5DD] !bg-white !px-4 !text-xs !font-semibold !text-dark !shadow-lg transition hover:!-translate-y-0.5 hover:!border-primary hover:!text-primary"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          {backLabel}
-        </Button>
-      )}
       {children}
     </>
   );

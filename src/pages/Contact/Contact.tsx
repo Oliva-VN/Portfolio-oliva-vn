@@ -113,7 +113,10 @@ export default function Contact() {
       page="contact"
     >
       <main className="min-h-screen overflow-hidden bg-white text-dark">
-        <section className="border-b border-[#E5ECE6] bg-[#F7F9F6] px-6 py-14 sm:py-18">
+        <section
+          id="contact-overview"
+          className="border-b border-[#E5ECE6] bg-[#F7F9F6] px-6 py-14 sm:py-18"
+        >
           <div className="mx-auto grid max-w-360 items-start gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:px-[5%] lg:py-8">
             <div
               data-scroll-reveal
@@ -238,7 +241,7 @@ export default function Contact() {
           </div>
         </section>
 
-        <section className="px-6 py-14 sm:py-18">
+        <section id="contact-details" className="px-6 py-14 sm:py-18">
           <div className="mx-auto grid max-w-360 gap-5 lg:grid-cols-3 lg:px-[5%]">
             <article
               data-scroll-reveal
@@ -305,6 +308,7 @@ export default function Contact() {
           </div>
 
           <div
+            id="social-links"
             data-scroll-reveal
             className={`${scrollRevealClassName} mx-auto mt-12 flex max-w-360 flex-col items-start justify-between gap-5 border-t border-[#E5ECE6] pt-8 sm:flex-row sm:items-center lg:mx-auto lg:px-[5%]`}
           >

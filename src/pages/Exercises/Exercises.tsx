@@ -90,16 +90,12 @@ export default function Exercises() {
       page="exercises"
     >
       <main className="overflow-hidden bg-white text-dark">
-        <section className="bg-[#F7F9F6] px-6">
+        <section id="exercise-overview" className="bg-[#F7F9F6] px-6">
           <div className="mx-auto grid max-w-360 items-center gap-8 py-12 sm:py-16 lg:min-h-[550px] lg:grid-cols-[1fr_0.95fr] lg:gap-10 lg:px-[3.5%] lg:py-10">
             <div
               data-scroll-reveal
               className={`${scrollRevealClassName} relative z-10`}
             >
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D8E9DD] bg-[#E9F3ED] px-4 py-2 text-[10px] font-bold tracking-[1.4px] text-primary">
-                <span className="size-1.5 rounded-full bg-primary" />
-                MY EXERCISES
-              </span>
               <TextCustomer
                 variant="h1"
                 className="max-w-[620px] font-heading text-[clamp(2.6rem,5.4vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-2.8px] text-dark"

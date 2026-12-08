@@ -26,127 +26,121 @@ interface NavbarProps {
   page: PageName;
 }
 
-const navigation: Record<PageName, Record<Language, NavigationLink[]>> = {
+const navigation: Record<Language, NavigationLink[]> = {
+  en: [
+    { label: "About", href: "/about" },
+    { label: "Skills", href: "/skills" },
+    { label: "Exercises", href: "/exercises" },
+    { label: "Experience", href: "/about#journey" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/contact" },
+  ],
+  vi: [
+    { label: "Giới thiệu", href: "/about" },
+    { label: "Kỹ năng", href: "/skills" },
+    { label: "Bài tập", href: "/exercises" },
+    { label: "Kinh nghiệm", href: "/about#journey" },
+    { label: "Dự án", href: "/projects" },
+    { label: "Liên hệ", href: "/contact" },
+  ],
+};
+
+const sectionNavigation: Record<
+  PageName,
+  Record<Language, NavigationLink[]>
+> = {
   home: {
     en: [
-      { label: "About", href: "/about" },
-      { label: "Skills", href: "/skills" },
-      { label: "Exercises", href: "/exercises" },
-      { label: "Experience", href: "#experience" },
-      { label: "Projects", href: "/projects" },
-      { label: "Contact", href: "/contact" },
+      { label: "Home", href: "#home-overview" },
+      { label: "About", href: "#about" },
     ],
     vi: [
-      { label: "Giới thiệu", href: "/about" },
-      { label: "Kỹ năng", href: "/skills" },
-      { label: "Bài tập", href: "/exercises" },
-      { label: "Kinh nghiệm", href: "#experience" },
-      { label: "Dự án", href: "/projects" },
-      { label: "Liên hệ", href: "/contact" },
+      { label: "Trang chủ", href: "#home-overview" },
+      { label: "Giới thiệu", href: "#about" },
     ],
   },
   about: {
     en: [
-      { label: "Home", href: "/" },
+      { label: "About Me", href: "#about" },
       { label: "My Story", href: "#story" },
       { label: "What I Do", href: "#what-i-do" },
       { label: "Journey", href: "#journey" },
-      { label: "Projects", href: "/projects" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact", href: "#contact" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
+      { label: "Giới thiệu", href: "#about" },
       { label: "Câu chuyện", href: "#story" },
       { label: "Tôi làm gì", href: "#what-i-do" },
       { label: "Hành trình", href: "#journey" },
-      { label: "Dự án", href: "/projects" },
-      { label: "Liên hệ", href: "/contact" },
+      { label: "Liên hệ", href: "#contact" },
     ],
   },
   skills: {
     en: [
-      { label: "Home", href: "/" },
+      { label: "My Skills", href: "#my-skills" },
       { label: "Technical Skills", href: "#technical-skills" },
-      { label: "Exercises", href: "/exercises" },
       { label: "Soft Skills", href: "#soft-skills" },
       { label: "Journey", href: "#journey" },
-      { label: "Projects", href: "/projects" },
-      { label: "Contact", href: "/contact" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
+      { label: "Kỹ năng", href: "#my-skills" },
       { label: "Kỹ năng chuyên môn", href: "#technical-skills" },
-      { label: "Bài tập", href: "/exercises" },
       { label: "Kỹ năng mềm", href: "#soft-skills" },
       { label: "Hành trình", href: "#journey" },
-      { label: "Dự án", href: "/projects" },
-      { label: "Liên hệ", href: "/contact" },
     ],
   },
   exercises: {
     en: [
-      { label: "Home", href: "/" },
-      { label: "Skills", href: "/skills" },
+      { label: "My Exercises", href: "#exercise-overview" },
       { label: "Categories", href: "#exercise-categories" },
-      { label: "Featured", href: "#featured-exercises" },
-      { label: "Projects", href: "/projects" },
-      { label: "Contact", href: "/contact" },
+      { label: "Featured Exercises", href: "#featured-exercises" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
-      { label: "Kỹ năng", href: "/skills" },
+      { label: "Bài tập", href: "#exercise-overview" },
       { label: "Danh mục", href: "#exercise-categories" },
-      { label: "Nổi bật", href: "#featured-exercises" },
-      { label: "Dự án", href: "/projects" },
-      { label: "Liên hệ", href: "/contact" },
+      { label: "Bài tập nổi bật", href: "#featured-exercises" },
     ],
   },
   contact: {
     en: [
-      { label: "Home", href: "/" },
-      { label: "Projects", href: "/projects" },
-      { label: "About", href: "/about" },
-      { label: "Skills", href: "/skills" },
-      { label: "Exercises", href: "/exercises" },
+      { label: "Get in Touch", href: "#contact-overview" },
+      { label: "Contact Details", href: "#contact-details" },
+      { label: "Social Links", href: "#social-links" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
-      { label: "Dự án", href: "/projects" },
-      { label: "Giới thiệu", href: "/about" },
-      { label: "Kỹ năng", href: "/skills" },
-      { label: "Bài tập", href: "/exercises" },
+      { label: "Liên hệ", href: "#contact-overview" },
+      { label: "Thông tin liên hệ", href: "#contact-details" },
+      { label: "Mạng xã hội", href: "#social-links" },
     ],
   },
   projects: {
     en: [
-      { label: "Home", href: "/" },
-      { label: "Featured", href: "#featured-projects" },
+      { label: "My Projects", href: "#projects-overview" },
+      { label: "Featured Projects", href: "#featured-projects" },
       { label: "All Projects", href: "#all-projects" },
       { label: "Technologies", href: "#technologies" },
-      { label: "Contact", href: "/contact" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
-      { label: "Nổi bật", href: "#featured-projects" },
+      { label: "Dự án", href: "#projects-overview" },
+      { label: "Dự án nổi bật", href: "#featured-projects" },
       { label: "Tất cả dự án", href: "#all-projects" },
       { label: "Công nghệ", href: "#technologies" },
-      { label: "Liên hệ", href: "/contact" },
     ],
   },
   projectDetails: {
     en: [
-      { label: "Home", href: "/" },
-      { label: "Featured", href: "/projects#featured-projects" },
-      { label: "All Projects", href: "/projects#all-projects" },
-      { label: "Technologies", href: "/projects#technologies" },
-      { label: "Contact", href: "/contact" },
+      { label: "Overview", href: "#overview-heading" },
+      { label: "Features", href: "#features-heading" },
+      { label: "Responsibilities", href: "#responsibilities-heading" },
+      { label: "Technologies", href: "#technologies-used-heading" },
+      { label: "Gallery", href: "#gallery-heading" },
     ],
     vi: [
-      { label: "Trang chủ", href: "/" },
-      { label: "Nổi bật", href: "/projects#featured-projects" },
-      { label: "Tất cả dự án", href: "/projects#all-projects" },
-      { label: "Công nghệ", href: "/projects#technologies" },
-      { label: "Liên hệ", href: "/contact" },
+      { label: "Tổng quan", href: "#overview-heading" },
+      { label: "Tính năng", href: "#features-heading" },
+      { label: "Trách nhiệm", href: "#responsibilities-heading" },
+      { label: "Công nghệ", href: "#technologies-used-heading" },
+      { label: "Thư viện ảnh", href: "#gallery-heading" },
     ],
   },
 };
@@ -157,7 +151,8 @@ const Navbar = ({
   page,
 }: NavbarProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const links = navigation[page][language];
+  const links = navigation[language];
+  const sectionLinks = sectionNavigation[page][language];
   const languageLabel =
     language === "en" ? "Switch to Vietnamese" : "Switch to English";
 
@@ -167,7 +162,7 @@ const Navbar = ({
       : "text-xs font-medium text-[#69766F] transition-colors hover:text-primary";
     const closeMenu = () => setMenuOpen(false);
 
-    if (link.href.startsWith("/") && !link.href.includes("#")) {
+    if (link.href.startsWith("/")) {
       return (
         <Link
           key={link.label}
@@ -193,7 +188,8 @@ const Navbar = ({
   };
 
   return (
-    <header className="relative z-20 border-b border-[#E5ECE6] bg-[#F7F9F6]">
+    <>
+      <header className="relative z-40 border-b border-[#E5ECE6] bg-[#F7F9F6]">
       <div className="mx-auto flex h-20.5 w-full max-w-360 items-center justify-between px-6 lg:px-[3.5%] 2xl:px-12">
         <Link
           className="flex items-center gap-2.5 font-heading text-xl font-extrabold tracking-tight text-[#17221F]"
@@ -258,7 +254,26 @@ const Navbar = ({
           {links.map((link) => renderLink(link, true))}
         </nav>
       )}
-    </header>
+
+      </header>
+
+      <nav
+        aria-label={language === "en" ? "Page sections" : "Mục trên trang"}
+        className="sticky top-0 z-30 overflow-x-auto border-b border-[#E5ECE6] bg-[#F7F9F6]/95 px-6 py-3 shadow-sm backdrop-blur"
+      >
+        <div className="mx-auto flex w-max min-w-full items-center justify-center gap-2 sm:w-full sm:flex-wrap">
+          {sectionLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="inline-flex shrink-0 items-center rounded-full border border-[#D8E9DD] bg-[#E9F3ED] px-4 py-2 text-[10px] font-bold tracking-[0.8px] text-primary transition-colors hover:border-primary hover:bg-white"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </>
   );
 };
 

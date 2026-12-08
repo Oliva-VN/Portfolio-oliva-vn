@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <MainLayout language={language} onLanguageChange={setLanguage} page="home">
       <main className="min-h-screen overflow-hidden bg-[#F7F9F6] text-[#17221F]">
-        <div className="relative mx-auto grid max-w-360 items-center gap-8 px-6 py-9 sm:py-12 md:gap-8 lg:min-h-[588px] lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.78fr)] lg:gap-[clamp(24px,4vw,72px)] lg:px-[3.5%] lg:py-[42px] 2xl:px-12">
+        <div id="home-overview" className="relative mx-auto grid max-w-360 items-center gap-8 px-6 py-9 sm:py-12 md:gap-8 lg:min-h-[588px] lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.78fr)] lg:gap-[clamp(24px,4vw,72px)] lg:px-[3.5%] lg:py-[42px] 2xl:px-12">
           <div className="relative z-10 max-w-[650px]">
             <div className="mb-6 flex items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
               <div className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-[#DCEBE0] bg-[#F0F8F1] px-4 py-2 text-[11px] font-semibold text-[#4B765D]">
