@@ -3,10 +3,8 @@ import MainLayout from "@/layouts/MainLayout";
 import type { Language } from "@/components/layouts/Navbar";
 import AboutCTA from "./components/AboutCTA";
 import AboutHero from "./components/AboutHero";
-import AboutStory from "./components/AboutStory";
-import JourneyTimeline from "./components/JourneyTimeline";
-import PersonalPhilosophy from "./components/PersonalPhilosophy";
-import WhatIDo from "./components/WhatIDo";
+import ExperienceTimeline from "./components/ExperienceTimeline";
+import PersonalLife from "./components/PersonalLife";
 import { getAboutCopy } from "./content";
 import "./About.css";
 
@@ -51,10 +49,8 @@ export default function About() {
     >
       <main className="min-h-screen overflow-hidden bg-white text-dark">
         <AboutHero copy={copy.hero} />
-        <AboutStory copy={copy.story} />
-        <WhatIDo copy={copy.services} />
-        <JourneyTimeline copy={copy.journey} />
-        <PersonalPhilosophy copy={copy.philosophy} />
+        <ExperienceTimeline copy={copy.experience} />
+        <PersonalLife copy={copy.life} />
         <AboutCTA copy={copy.cta} />
       </main>
     </MainLayout>

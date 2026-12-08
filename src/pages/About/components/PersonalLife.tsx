@@ -1,15 +1,15 @@
-import { BookOpenCheck } from "lucide-react";
+import { Gamepad2, Plane } from "lucide-react";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
-interface AboutStoryProps {
-  copy: AboutCopy["story"];
+interface PersonalLifeProps {
+  copy: AboutCopy["life"];
 }
 
-export default function AboutStory({ copy }: AboutStoryProps) {
+export default function PersonalLife({ copy }: PersonalLifeProps) {
   return (
     <div
-      id="story"
+      id="life"
       className="border-y border-[#E5ECE6] bg-[#F7F9F6] px-6 py-20 sm:py-24"
     >
       <div className="about-reveal mx-auto grid max-w-360 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:px-[7%]">
@@ -38,10 +38,21 @@ export default function AboutStory({ copy }: AboutStoryProps) {
               {paragraph}
             </TextCustomer>
           ))}
-          <div className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-wide text-primary">
-            <BookOpenCheck size={16} aria-hidden="true" />
-            {copy.mindset}
-          </div>
+          <ul className="flex flex-wrap gap-2 pt-2">
+            {copy.interests.map((interest, index) => {
+              const Icon = index === 0 ? Gamepad2 : Plane;
+
+              return (
+                <li
+                  key={interest}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E9F3ED] px-3 py-2 text-xs font-semibold text-primary"
+                >
+                  <Icon size={14} aria-hidden="true" />
+                  {interest}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </div>

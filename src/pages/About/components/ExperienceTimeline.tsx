@@ -1,18 +1,20 @@
-import { ArrowDown, BookOpen, Code2, Lightbulb, RefreshCw } from "lucide-react";
+import { ArrowDown, BookOpen, Code2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
 import type { AboutCopy } from "../content";
 
-interface JourneyTimelineProps {
-  copy: AboutCopy["journey"];
+interface ExperienceTimelineProps {
+  copy: AboutCopy["experience"];
 }
 
-const stepIcons: LucideIcon[] = [Lightbulb, BookOpen, Code2, RefreshCw];
+const stepIcons: LucideIcon[] = [BookOpen, Code2];
 
-export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
+export default function ExperienceTimeline({
+  copy,
+}: ExperienceTimelineProps) {
   return (
     <div
-      id="journey"
+      id="experience"
       className="border-y border-[#E5ECE6] bg-[#F7F9F6] px-6 py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-360 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:px-[7%]">
@@ -35,11 +37,7 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
           >
             {copy.description}
           </TextCustomer>
-          <ArrowDown
-            className="mt-8 text-primary"
-            size={22}
-            aria-hidden="true"
-          />
+          <ArrowDown className="mt-8 text-primary" size={22} aria-hidden="true" />
         </div>
 
         <ol className="relative space-y-0 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-[#CFE0D2]">
@@ -59,7 +57,7 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
                     variant="span"
                     className="text-[10px] font-bold tracking-[1.5px] text-primary"
                   >
-                    {String(index + 1).padStart(2, "0")}
+                    {step.period}
                   </TextCustomer>
                   <TextCustomer
                     variant="h3"
@@ -73,6 +71,19 @@ export default function JourneyTimeline({ copy }: JourneyTimelineProps) {
                   >
                     {step.description}
                   </TextCustomer>
+                  {step.projects.length > 0 && (
+                    <ul className="mt-3 space-y-2">
+                      {step.projects.map((project) => (
+                        <li
+                          key={project}
+                          className="flex gap-2 text-sm leading-6 text-[#53645A]"
+                        >
+                          <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                          {project}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             );
