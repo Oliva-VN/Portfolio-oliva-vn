@@ -116,13 +116,11 @@ const sectionNavigation: Record<
       { label: "My Projects", href: "#projects-overview" },
       { label: "Featured Projects", href: "#featured-projects" },
       { label: "All Projects", href: "#all-projects" },
-      { label: "Technologies", href: "#technologies" },
     ],
     vi: [
       { label: "Dự án", href: "#projects-overview" },
       { label: "Dự án nổi bật", href: "#featured-projects" },
       { label: "Tất cả dự án", href: "#all-projects" },
-      { label: "Công nghệ", href: "#technologies" },
     ],
   },
   projectDetails: {
@@ -255,22 +253,24 @@ const Navbar = ({
 
       </header>
 
-      <nav
-        aria-label={language === "en" ? "Page sections" : "Mục trên trang"}
-        className="sticky top-0 z-30 overflow-x-auto border-b border-[#E5ECE6] bg-[#F7F9F6]/95 px-6 py-3 shadow-sm backdrop-blur"
-      >
-        <div className="mx-auto flex w-max min-w-full items-center justify-center gap-2 sm:w-full sm:flex-wrap">
-          {sectionLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="inline-flex shrink-0 items-center rounded-full border border-[#D8E9DD] bg-[#E9F3ED] px-4 py-2 text-[10px] font-bold tracking-[0.8px] text-primary transition-colors hover:border-primary hover:bg-white"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      {page !== "home" && page !== "contact" && (
+        <nav
+          aria-label={language === "en" ? "Page sections" : "Mục trên trang"}
+          className="sticky top-0 z-30 overflow-x-auto border-b border-[#E5ECE6] bg-[#F7F9F6]/95 px-6 py-3 shadow-sm backdrop-blur"
+        >
+          <div className="mx-auto flex w-max min-w-full items-center justify-center gap-2 sm:w-full sm:flex-wrap">
+            {sectionLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="inline-flex shrink-0 items-center rounded-full border border-[#D8E9DD] bg-[#E9F3ED] px-4 py-2 text-[10px] font-bold tracking-[0.8px] text-primary transition-colors hover:border-primary hover:bg-white"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </>
   );
 };

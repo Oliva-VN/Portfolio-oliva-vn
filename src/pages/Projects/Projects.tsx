@@ -1,6 +1,4 @@
 import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import type { Language } from "@/components/layouts/Navbar";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
@@ -11,8 +9,7 @@ import ProjectFilter, {
 } from "@/components/projects/ProjectFilter";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import ProjectHero from "@/components/projects/ProjectHero";
-import TechStack from "@/components/projects/TechStack";
-import { projects, projectTechnologies } from "@/data/projects";
+import { projects } from "@/data/projects";
 import useScrollReveal, {
   scrollRevealClassName,
 } from "@/hooks/useScrollReveal";
@@ -117,50 +114,6 @@ export default function Projects() {
               <ProjectFilter selected={filter} onChange={setFilter} />
             </div>
             <ProjectGrid projects={visibleProjects} />
-          </div>
-        </section>
-
-        <section
-          id="technologies"
-          className="scroll-mt-24 px-6 py-16 sm:py-20 lg:px-[5%]"
-          aria-labelledby="technologies-heading"
-        >
-          <div className="mx-auto max-w-360">
-            <div
-              data-scroll-reveal
-              className={`${scrollRevealClassName} mb-9 text-center`}
-            >
-              <TextCustomer
-                variant="p"
-                className="mb-2 text-[10px] font-bold tracking-[1.8px] text-primary"
-              >
-                TOOLS OF THE TRADE
-              </TextCustomer>
-              <TextCustomer
-                variant="h2"
-                className="font-heading text-2xl font-bold tracking-tight text-dark sm:text-3xl"
-              >
-                <span id="technologies-heading">Technology Overview</span>
-              </TextCustomer>
-              <TextCustomer
-                variant="p"
-                className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#69766F]"
-              >
-                Main technologies used across my projects.
-              </TextCustomer>
-            </div>
-            <div data-scroll-reveal className={scrollRevealClassName}>
-              <TechStack technologies={projectTechnologies} />
-            </div>
-            <div className="mt-8 text-center">
-              <Link
-                to="/skills"
-                className="inline-flex items-center gap-2 text-xs font-bold text-primary transition-colors hover:text-[#155B46]"
-              >
-                Explore all skills
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
           </div>
         </section>
 

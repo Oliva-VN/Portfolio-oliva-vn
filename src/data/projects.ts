@@ -80,17 +80,3 @@ export const projects: ProjectData[] = [
     solutions: [],
   },
 ];
-
-export const projectTechnologies = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "JavaScript",
-  "PHP",
-  "Laravel",
-  "NestJS",
-  "MySQL",
-  "Redis",
-  "Tailwind CSS",
-  "Ant Design",
-];

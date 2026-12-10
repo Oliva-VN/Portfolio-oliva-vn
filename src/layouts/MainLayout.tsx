@@ -21,7 +21,10 @@ export default function MainLayout({
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (!hash) return;
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
 
     const targetId = decodeURIComponent(hash.slice(1));
     window.requestAnimationFrame(() => {
