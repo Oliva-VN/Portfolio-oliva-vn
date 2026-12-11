@@ -4,6 +4,7 @@ import Navbar, {
   type Language,
   type PageName,
 } from "@/components/layouts/Navbar";
+import { useTheme } from "@/hooks/useTheme";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -19,6 +20,7 @@ export default function MainLayout({
   page,
 }: MainLayoutProps) {
   const { pathname, hash } = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!hash) {
@@ -37,6 +39,8 @@ export default function MainLayout({
       <Navbar
         language={language}
         onLanguageChange={onLanguageChange}
+        theme={theme}
+        onThemeToggle={toggleTheme}
         page={page}
       />
       {children}

@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Button } from "antd";
-import { Code2, Menu, X } from "lucide-react";
+import { Code2, Menu, Moon, Sun, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import CustomImage from "@/components/ImageCustomer/ImageCustomer";
 import TextCustomer from "@/components/TextCustomer/TextCustomer";
+import type { Theme } from "@/hooks/useTheme";
 
 export type Language = "en" | "vi";
 export type PageName =
@@ -23,6 +24,8 @@ interface NavigationLink {
 interface NavbarProps {
   language: Language;
   onLanguageChange: (language: Language) => void;
+  theme: Theme;
+  onThemeToggle: () => void;
   page: PageName;
 }
 
@@ -144,6 +147,8 @@ const sectionNavigation: Record<
 const Navbar = ({
   language,
   onLanguageChange,
+  theme,
+  onThemeToggle,
   page,
 }: NavbarProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -151,6 +156,8 @@ const Navbar = ({
   const sectionLinks = sectionNavigation[page][language];
   const languageLabel =
     language === "en" ? "Switch to Vietnamese" : "Switch to English";
+  const themeLabel =
+    theme === "light" ? "Switch to dark mode" : "Switch to light mode";
 
   const renderLink = (link: NavigationLink, mobile = false) => {
     const className = mobile
@@ -225,6 +232,19 @@ const Navbar = ({
               className="!h-5 !w-5"
               preview={false}
             />
+          </Button>
+
+          <Button
+            onClick={onThemeToggle}
+            aria-label={themeLabel}
+            aria-pressed={theme === "dark"}
+            className="!flex !h-9 !w-9 !items-center !justify-center !rounded-lg !p-0 transition hover:!bg-mint"
+          >
+            {theme === "light" ? (
+              <Sun size={18} aria-hidden="true" />
+            ) : (
+              <Moon size={18} aria-hidden="true" />
+            )}
           </Button>
 
           <Button

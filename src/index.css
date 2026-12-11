@@ -10,13 +10,134 @@
   --color-white: #FFFFFF;
   --color-soft-gray: #F7F9F6;
   --color-emerald: #1E7257;
+  --color-primary: #1E7257;
   --color-dark: #17221F;
   --color-mint: #E9F3ED;
   font-family: "Roboto", Arial, sans-serif;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-soft-gray: #151f1a;
+  --color-primary: #78c997;
+  --color-dark: #edf5ef;
+  --color-mint: #20352a;
+  background-color: #111a16;
+  color: #edf5ef;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] main,
+[data-theme="dark"] [class~="bg-white"],
+[data-theme="dark"] [class~="bg-[#F7F9F6]"],
+[data-theme="dark"] [class~="bg-[#F7FAF7]"],
+[data-theme="dark"] [class~="bg-[#F8FAF8]"],
+[data-theme="dark"] [class~="bg-[#FAFBFA]"],
+[data-theme="dark"] [class~="bg-[#F0F3F0]"],
+[data-theme="dark"] [class~="bg-[#F0F8F1]"],
+[data-theme="dark"] [class~="bg-[#E9F3ED]"],
+[data-theme="dark"] [class~="bg-mint"],
+[data-theme="dark"] [class~="bg-soft-gray"] {
+  background-color: #111a16;
+}
+
+[data-theme="dark"] [class~="bg-white"],
+[data-theme="dark"] [class~="bg-[#F7F9F6]"],
+[data-theme="dark"] [class~="bg-[#F7FAF7]"],
+[data-theme="dark"] [class~="bg-[#F8FAF8]"],
+[data-theme="dark"] [class~="bg-[#FAFBFA]"],
+[data-theme="dark"] [class~="bg-[#F0F3F0]"] {
+  background-color: #18231d;
+}
+
+[data-theme="dark"] [class~="bg-[#F0F8F1]"],
+[data-theme="dark"] [class~="bg-[#E9F3ED]"],
+[data-theme="dark"] [class~="bg-mint"],
+[data-theme="dark"] [class~="bg-soft-gray"] {
+  background-color: #1b2b21;
+}
+
+[data-theme="dark"] [class~="bg-[#17221F]"],
+[data-theme="dark"] [class~="bg-[#202D28]"] {
+  background-color: #0b120e;
+}
+
+[data-theme="dark"] [class~="text-dark"],
+[data-theme="dark"] [class~="text-[#17221F]"],
+[data-theme="dark"] [class~="text-[#34483C]"],
+[data-theme="dark"] [class~="text-[#42564A]"],
+[data-theme="dark"] [class~="text-[#52665A]"],
+[data-theme="dark"] [class~="text-[#53645A]"] {
+  color: #e5eee7;
+}
+
+[data-theme="dark"] [class~="text-[#69766F]"],
+[data-theme="dark"] [class~="text-[#6B7870]"],
+[data-theme="dark"] [class~="text-[#66756B]"],
+[data-theme="dark"] [class~="text-[#718078]"],
+[data-theme="dark"] [class~="text-[#758279]"],
+[data-theme="dark"] [class~="text-[#7C8A80]"],
+[data-theme="dark"] [class~="text-[#7D8D81]"],
+[data-theme="dark"] [class~="text-[#82958A]"],
+[data-theme="dark"] [class~="text-[#89958C]"],
+[data-theme="dark"] [class~="text-[#8A978E]"],
+[data-theme="dark"] [class~="text-[#96A59A]"],
+[data-theme="dark"] [class~="text-[#9AA69D]"],
+[data-theme="dark"] [class~="text-[#9AA79E]"],
+[data-theme="dark"] [class~="text-[#9BAAA0]"],
+[data-theme="dark"] [class~="text-[#A4AFA6]"],
+[data-theme="dark"] [class~="text-[#A4B0A6]"],
+[data-theme="dark"] [class~="text-[#A7B7AC]"] {
+  color: #a4b5a9;
+}
+
+[data-theme="dark"] [class~="border-[#C8DED0]"],
+[data-theme="dark"] [class~="border-[#C9DFD0]"],
+[data-theme="dark"] [class~="border-[#CFE2D5]"],
+[data-theme="dark"] [class~="border-[#D4E5D9]"],
+[data-theme="dark"] [class~="border-[#D6E5D9]"],
+[data-theme="dark"] [class~="border-[#D6E9DC]"],
+[data-theme="dark"] [class~="border-[#D8E9DD]"],
+[data-theme="dark"] [class~="border-[#DCE5DD]"],
+[data-theme="dark"] [class~="border-[#DCE7DE]"],
+[data-theme="dark"] [class~="border-[#DCEBE0]"],
+[data-theme="dark"] [class~="border-[#DDEBE0]"],
+[data-theme="dark"] [class~="border-[#DFE9E1]"],
+[data-theme="dark"] [class~="border-[#DFEAE1]"],
+[data-theme="dark"] [class~="border-[#E1EAE3]"],
+[data-theme="dark"] [class~="border-[#E3EBE4]"],
+[data-theme="dark"] [class~="border-[#E4ECE5]"],
+[data-theme="dark"] [class~="border-[#E5ECE5]"],
+[data-theme="dark"] [class~="border-[#E5ECE6]"],
+[data-theme="dark"] [class~="border-[#E6EEE7]"],
+[data-theme="dark"] [class~="border-[#E8EEE9]"],
+[data-theme="dark"] [class~="border-[#E9EFEA]"],
+[data-theme="dark"] [class~="border-[#EDF1ED]"] {
+  border-color: #304137;
+}
+
+[data-theme="dark"] [class~="bg-white/75"],
+[data-theme="dark"] [class~="bg-white/80"] {
+  background-color: rgb(24 35 29 / 85%);
+}
+
+[data-theme="dark"] [class~="!bg-white"] {
+  background-color: #18231d !important;
+}
+
+[data-theme="dark"] [class~="!text-dark"],
+[data-theme="dark"] [class~="text-[#17221F]!"] {
+  color: #e5eee7 !important;
+}
+
+[data-theme="dark"] .ant-btn-default {
+  color: #e5eee7;
+  background-color: #18231d;
+  border-color: #304137;
 }
 
 :target {
